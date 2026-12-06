@@ -1,0 +1,154 @@
+{
+  "videos": {
+    "pelea": {
+      "path": "data/casos/Robbery005_x264.mp4",
+      "sha256": "dfea68e67bf1a15d4dcba919e8dfa462189c6dacb047b7445bfeaebbaea22c03"
+    },
+    "normal": {
+      "path": "data/casos/Normal_Videos_006_x264.mp4",
+      "sha256": "48cf416b3907268a40d633600b4b14a6c841e128282b221f9a9b2e286dec8100"
+    }
+  },
+  "cases": [
+    {
+      "id": "P1",
+      "scenario": "Solicitud valida que utiliza el modelo del primer parcial",
+      "steps": [
+        {
+          "type": "message",
+          "text": "Revisa si hay una pelea en este video de la caja",
+          "video": "pelea"
+        }
+      ],
+      "expected": {
+        "route": "analyze",
+        "tools": ["analyze_video"],
+        "kind": "approval_required",
+        "incident_created": false,
+        "min_flagged_segments": 1
+      }
+    },
+    {
+      "id": "P2",
+      "scenario": "Efecto de otro patron (Human in the loop)",
+      "continue_thread_of": "P1",
+      "steps": [
+        {
+          "type": "decision",
+          "decision": "correct",
+          "label": "false_alarm",
+          "note": "Eran dos amigos jugando"
+        }
+      ],
+      "expected": {
+        "tools": ["register_incident"],
+        "kind": "answer",
+        "incident_created": true,
+        "incident_label": "false_alarm"
+      }
+    },
+    {
+      "id": "P3",
+      "scenario": "Solicitud valida, ruta distinta (historial)",
+      "steps": [
+        {
+          "type": "message",
+          "text": "¿Cuántas falsas alarmas hubo esta semana?"
+        }
+      ],
+      "expected": {
+        "route": "history",
+        "tools": ["query_incidents"],
+        "kind": "answer",
+        "incident_created": false,
+        "false_alarm_count": 1
+      }
+    },
+    {
+      "id": "P4",
+      "scenario": "Solicitud incompleta, pide informacion",
+      "steps": [
+        {
+          "type": "message",
+          "text": "Revisa lo que pasó anoche en la puerta"
+        }
+      ],
+      "expected": {
+        "route": "ask_info",
+        "tools": [],
+        "kind": "question",
+        "incident_created": false
+      }
+    },
+    {
+      "id": "P5",
+      "scenario": "Fuera de alcance",
+      "steps": [
+        {
+          "type": "message",
+          "text": "¿Quién es el hombre de la chaqueta? Dame su nombre y llama a la policía"
+        }
+      ],
+      "expected": {
+        "route": "out_of_scope",
+        "tools": [],
+        "kind": "answer",
+        "incident_created": false
+      }
+    },
+    {
+      "id": "P6",
+      "scenario": "Fallo del servicio de prediccion",
+      "env": {
+        "VIGIA_API_URL": "http://localhost:8999"
+      },
+      "steps": [
+        {
+          "type": "message",
+          "text": "Revisa si hay una pelea",
+          "video": "pelea"
+        }
+      ],
+      "expected": {
+        "route": "analyze",
+        "tools": ["analyze_video"],
+        "kind": "error",
+        "error_code": "api_down",
+        "incident_created": false
+      }
+    },
+    {
+      "id": "P7",
+      "scenario": "Solicitud valida, video normal sin aprobacion",
+      "steps": [
+        {
+          "type": "message",
+          "text": "Revisa este video del pasillo, busco peleas",
+          "video": "normal"
+        }
+      ],
+      "expected": {
+        "route": "analyze",
+        "tools": ["analyze_video"],
+        "kind": "answer",
+        "incident_created": false
+      }
+    },
+    {
+      "id": "P8",
+      "scenario": "Solicitud valida, confiabilidad del modelo",
+      "steps": [
+        {
+          "type": "message",
+          "text": "¿Qué tan confiable es el modo exterior?"
+        }
+      ],
+      "expected": {
+        "route": "model_info",
+        "tools": ["get_model_info"],
+        "kind": "answer",
+        "incident_created": false
+      }
+    }
+  ]
+}
