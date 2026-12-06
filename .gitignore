@@ -265,3 +265,6 @@ logs/
 
 # Clips de prueba copiados del Drive (no se redistribuyen)
 data/casos/
+
+# Guiones de fases: notas internas de trabajo, no van al repo
+docs/agente/fases/

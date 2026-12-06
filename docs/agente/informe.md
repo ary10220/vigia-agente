@@ -241,10 +241,9 @@ Los commits hechos con asistencia llevan la linea `Co-Authored-By: Claude`
 en el mensaje.
 
 **Que revise yo:**
-
-- [COMPLETAR: que partes del codigo revisaste, probaste o modificaste tu]
-- [COMPLETAR: que decisiones de diseno tomaste tu vs. las que sugirio el asistente]
-- [COMPLETAR: como verificaste que el codigo funcionara (tests, casos reales, demo)]
+Revise que califique bien la categoria para clasificar que tipo de video era
+diseño amigable que utilice la interfaz anterior
+pedi que prueba que hagan e2e
 
 ## Referencias
 
