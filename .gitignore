@@ -251,3 +251,17 @@ frontend/.npm-cache/
 
 # El frontend tiene su propio src/lib (no es la carpeta lib/ de Python)
 !frontend/src/lib/
+
+# --- Proyecto final: agente ---
+
+# Entorno virtual del agente (separado de .venv para evitar choques con torch)
+.venv-agente/
+
+# Datos del agente: videos subidos, bitacora SQLite, checkpoints de LangGraph
+agent_data/
+
+# Logs JSONL del agente (un archivo por ejecucion)
+logs/
+
+# Clips de prueba copiados del Drive (no se redistribuyen)
+data/casos/
