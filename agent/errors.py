@@ -124,3 +124,22 @@ def upload_not_found(upload_id: str) -> AgentError:
         user_message="No se encontró el video indicado. Puede que ya se haya procesado.",
         technical_detail=f"upload_id={upload_id} no existe",
     )
+
+
+class PendingApproval(Exception):
+    """Un hilo tiene un borrador esperando decisión del operador (409)."""
+
+    def __init__(self) -> None:
+        super().__init__(
+            "Hay un reporte esperando tu decisión. "
+            "Apruébalo, corrígelo o recházalo antes de continuar."
+        )
+
+
+class NoPendingApproval(Exception):
+    """Se intentó decidir en un hilo que no está pausado (409)."""
+
+    def __init__(self) -> None:
+        super().__init__(
+            "Este hilo no tiene un reporte pendiente de decisión."
+        )
