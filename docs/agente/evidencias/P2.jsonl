@@ -1,0 +1,9 @@
+{"ts": "2026-12-06T17:38:09.061992-04:00", "run_id": "r_37322a815b6e", "event": "run_start", "data": {"thread_id": "86f50a2ea46bcec0420589cdd2cbbfb7", "kind": "message", "llm_model": "models/gemini-3.5-flash-lite", "prompt_versions": {"router": "router_v1", "composer": "composer_v1"}, "vigia_api_url": "http://localhost:8000"}}
+{"ts": "2026-12-06T17:38:09.061992-04:00", "run_id": "r_37322a815b6e", "event": "input", "data": {"text": "¿Qué tan confiable es el modo exterior?", "has_video": false, "video_name": null}}
+{"ts": "2026-12-06T17:38:10.747377-04:00", "run_id": "r_37322a815b6e", "event": "router", "data": {"intent": "model_info", "mode": "exterior", "camera": null, "threshold": null, "period": null, "reason": "El operador pregunta por la confiabilidad del modo exterior.", "llm_ms": 1688}}
+{"ts": "2026-12-06T17:38:10.756925-04:00", "run_id": "r_37322a815b6e", "event": "route", "data": {"route": "model_info", "mode": "exterior"}}
+{"ts": "2026-12-06T17:38:10.756925-04:00", "run_id": "r_37322a815b6e", "event": "tool_call", "data": {"tool": "get_model_info", "args": {"mode": "exterior"}}}
+{"ts": "2026-12-06T17:38:12.817801-04:00", "run_id": "r_37322a815b6e", "event": "tool_result", "data": {"tool": "get_model_info", "ok": true, "duration_ms": 2063, "summary": {}}}
+{"ts": "2026-12-06T17:38:13.737749-04:00", "run_id": "r_37322a815b6e", "event": "llm_fallback", "data": {"task": "model_info", "reason": "compose falló, usando plantilla"}}
+{"ts": "2026-12-06T17:38:13.737749-04:00", "run_id": "r_37322a815b6e", "event": "reply", "data": {"kind": "answer", "message": "Información del modelo obtenida.", "route": "model_info", "error_code": null}}
+{"ts": "2026-12-06T17:38:13.737749-04:00", "run_id": "r_37322a815b6e", "event": "run_end", "data": {"duration_ms": 0, "tool_calls": 1, "llm_calls": 1}}

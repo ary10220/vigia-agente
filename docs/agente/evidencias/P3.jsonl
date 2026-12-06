@@ -1,0 +1,9 @@
+{"ts": "2026-12-06T17:37:40.250991-04:00", "run_id": "r_82ffbe2d3541", "event": "run_start", "data": {"thread_id": "7b8584ec7df4e027bf5b0b8acc3b5961", "kind": "message", "llm_model": "models/gemini-3.5-flash-lite", "prompt_versions": {"router": "router_v1", "composer": "composer_v1"}, "vigia_api_url": "http://localhost:8000"}}
+{"ts": "2026-12-06T17:37:40.250991-04:00", "run_id": "r_82ffbe2d3541", "event": "input", "data": {"text": "¿Cuántas falsas alarmas hubo esta semana?", "has_video": false, "video_name": null}}
+{"ts": "2026-12-06T17:37:41.923840-04:00", "run_id": "r_82ffbe2d3541", "event": "router", "data": {"intent": "history", "mode": null, "camera": null, "threshold": null, "period": "week", "reason": "El operador pregunta por el número de falsas alarmas registradas durante la semana.", "llm_ms": 1672}}
+{"ts": "2026-12-06T17:37:41.925412-04:00", "run_id": "r_82ffbe2d3541", "event": "route", "data": {"route": "history", "period": "week", "camera": null}}
+{"ts": "2026-12-06T17:37:41.925412-04:00", "run_id": "r_82ffbe2d3541", "event": "tool_call", "data": {"tool": "query_incidents", "args": {"period": "week", "camera": null}}}
+{"ts": "2026-12-06T17:37:41.926570-04:00", "run_id": "r_82ffbe2d3541", "event": "tool_result", "data": {"tool": "query_incidents", "ok": true, "duration_ms": 15, "summary": {"period": "week", "total": 1}}}
+{"ts": "2026-12-06T17:37:43.113430-04:00", "run_id": "r_82ffbe2d3541", "event": "llm_fallback", "data": {"task": "history", "reason": "compose falló, usando plantilla"}}
+{"ts": "2026-12-06T17:37:43.113430-04:00", "run_id": "r_82ffbe2d3541", "event": "reply", "data": {"kind": "answer", "message": "Se encontraron 1 incidente(s) en el período (week).", "route": "history", "error_code": null}}
+{"ts": "2026-12-06T17:37:43.113430-04:00", "run_id": "r_82ffbe2d3541", "event": "run_end", "data": {"duration_ms": 0, "tool_calls": 1, "llm_calls": 1}}
