@@ -3,7 +3,7 @@
 > Se actualiza al cerrar cada fase, en el mismo PR. Si este archivo y otro
 > documento no coinciden, manda este archivo.
 
-**Actualizado:** 2026-12-06 · **Fase actual:** 5 (completada, pendiente merge)
+**Actualizado:** 2026-12-06 · **Fase actual:** 6 (en curso)
 
 | Fase | Estado | Rama / PR | Notas |
 |---|---|---|---|
@@ -13,7 +13,7 @@
 | 3 · Human in the loop | ✅ | `feat/agente-aprobacion` | interrupt(), approve/correct/reject |
 | 4 · Servicio web y pestaña | ✅ | `feat/agente-web` | FastAPI :8001, AsistenteTab, 105+28 tests |
 | 5 · Pruebas y evidencias | ✅ | `feat/agente-casos` | 8/8 casos cumplen, Gemini 3.5 Flash Lite |
-| 6 · Entrega y defensa | ⬜ | `docs/agente-entrega` | |
+| 6 · Entrega y defensa | 🟡 | `docs/agente-entrega` | README, informe, defensa |
 | 7 · ReAct (opcional) | ⬜ | `feat/agente-react` | |
 
 ⬜ sin empezar · 🟡 en curso · ✅ cerrada
