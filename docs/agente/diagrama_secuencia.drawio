@@ -1,0 +1,412 @@
+<mxfile host="app.diagrams.net" modified="2026-12-07T00:00:00.000Z" agent="vigia-agente" version="24.7.0">
+  <diagram name="Secuencia · Vigía Asistente" id="vigia-seq-1">
+    <mxGraphModel dx="2200" dy="1400" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="2200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ================= TÍTULO ================= -->
+        <mxCell id="title" value="Vigía Asistente — Diagrama de secuencia (caso P1: analizar video con aprobación humana)"
+                style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;fontColor=#1F3864"
+                vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1520" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" value="🟦 Router y especialistas   ·   🟧 Human in the loop   ·   🟩 Tool use (API primer parcial)   ·   🟪 Bitácora / notificación simulada   ·   ⬜ LLM (Gemini)"
+                style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontColor=#333333"
+                vertex="1" parent="1">
+          <mxGeometry x="40" y="55" width="1520" height="24" as="geometry" />
+        </mxCell>
+
+        <!-- ================= ACTORES / LIFELINES ================= -->
+        <!-- Operador -->
+        <mxCell id="actor-op" value="Operador"
+                style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=13;fontStyle=1;size=40"
+                vertex="1" parent="1">
+          <mxGeometry x="100" y="100" width="140" height="2000" as="geometry" />
+        </mxCell>
+        <!-- Frontend -->
+        <mxCell id="actor-fe" value="Frontend Vue&#10;(AsistenteTab)"
+                style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=13;fontStyle=1;size=40"
+                vertex="1" parent="1">
+          <mxGeometry x="280" y="100" width="150" height="2000" as="geometry" />
+        </mxCell>
+        <!-- Servicio agente -->
+        <mxCell id="actor-svc" value="Servicio Agente&#10;(FastAPI :8001)"
+                style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=13;fontStyle=1;size=40"
+                vertex="1" parent="1">
+          <mxGeometry x="470" y="100" width="150" height="2000" as="geometry" />
+        </mxCell>
+        <!-- Grafo LangGraph -->
+        <mxCell id="actor-graph" value="LangGraph&#10;(nodos del agente)"
+                style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=13;fontStyle=1;size=40"
+                vertex="1" parent="1">
+          <mxGeometry x="660" y="100" width="150" height="2000" as="geometry" />
+        </mxCell>
+        <!-- LLM -->
+        <mxCell id="actor-llm" value="LLM Gemini&#10;(Google AI Studio)"
+                style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#F5F5F5;strokeColor=#666666;fontSize=13;fontStyle=1;size=40"
+                vertex="1" parent="1">
+          <mxGeometry x="850" y="100" width="150" height="2000" as="geometry" />
+        </mxCell>
+        <!-- API primer parcial -->
+        <mxCell id="actor-api" value="API Primer Parcial&#10;(FastAPI :8000)"
+                style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=13;fontStyle=1;size=40"
+                vertex="1" parent="1">
+          <mxGeometry x="1040" y="100" width="150" height="2000" as="geometry" />
+        </mxCell>
+        <!-- Bitácora -->
+        <mxCell id="actor-db" value="Bitácora SQLite&#10;(incidents + notifications)"
+                style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=13;fontStyle=1;size=40"
+                vertex="1" parent="1">
+          <mxGeometry x="1230" y="100" width="170" height="2000" as="geometry" />
+        </mxCell>
+        <!-- Supervisor -->
+        <mxCell id="actor-sup" value="Supervisor&#10;(correo si SMTP_* en .env)"
+                style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;dropTarget=0;collapsible=0;recursiveResize=0;outlineConnect=0;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=13;fontStyle=1;size=40"
+                vertex="1" parent="1">
+          <mxGeometry x="1430" y="100" width="150" height="2000" as="geometry" />
+        </mxCell>
+
+        <!-- ================= PASO 1: enviar mensaje + video ================= -->
+        <mxCell id="m1" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#333333;fontSize=11"
+                edge="1" parent="1" source="actor-op" target="actor-fe">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="170" y="190" as="sourcePoint"/>
+            <mxPoint x="355" y="190" as="targetPoint"/>
+          </mxGeometry>
+          <mxCell id="m1lbl" value="1. 'Revisa si hay una pelea' + video.mp4" />
+        </mxCell>
+        <mxCell id="m1-txt" value="1. 'Revisa si hay una pelea' + video.mp4"
+                style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#333333"
+                vertex="1" parent="1">
+          <mxGeometry x="100" y="170" width="260" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="m2" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#333333;fontSize=11"
+                edge="1" parent="1" source="actor-fe" target="actor-svc">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="355" y="220" as="sourcePoint"/>
+            <mxPoint x="545" y="220" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m2-txt" value="2. POST /agent/upload + POST /agent/message"
+                style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#333333"
+                vertex="1" parent="1">
+          <mxGeometry x="300" y="200" width="300" height="20" as="geometry"/>
+        </mxCell>
+
+        <!-- ================= BLOQUE ROUTER (azul) ================= -->
+        <mxCell id="frame-router" value="Router y especialistas"
+                style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=12;fontStyle=1;opacity=30"
+                vertex="1" parent="1">
+          <mxGeometry x="455" y="250" width="750" height="220" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="m3" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#1F3864;fontSize=11"
+                edge="1" parent="1" source="actor-svc" target="actor-graph">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="m3-txt" value="3. invoke(state) → start_turn → router"
+                style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#1F3864;fontStyle=1"
+                vertex="1" parent="1">
+          <mxGeometry x="480" y="285" width="310" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="m4" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#666666;fontSize=11;dashed=1"
+                edge="1" parent="1" source="actor-graph" target="actor-llm">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="m4-txt" value="4. classify(texto, historial) → salida estructurada"
+                style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#666666"
+                vertex="1" parent="1">
+          <mxGeometry x="680" y="320" width="300" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="m5" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#666666;fontSize=11;dashed=1"
+                edge="1" parent="1" source="actor-llm" target="actor-graph">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="m5-txt" value="5. Classification(intent='analyze', mode='peleas')"
+                style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#666666"
+                vertex="1" parent="1">
+          <mxGeometry x="680" y="355" width="300" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="m6-txt" value="6. choose_route() [CÓDIGO, no LLM] → 'analyze' (lista blanca: {analyze_video})"
+                style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#1F3864;fontStyle=1;fillColor=#E8F0FE;strokeColor=#1F3864;rounded=1"
+                vertex="1" parent="1">
+          <mxGeometry x="470" y="395" width="720" height="24" as="geometry"/>
+        </mxCell>
+
+        <!-- ================= BLOQUE TOOL USE (verde) ================= -->
+        <mxCell id="frame-tool" value="Tool use — analyze_video"
+                style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=12;fontStyle=1;opacity=30"
+                vertex="1" parent="1">
+          <mxGeometry x="455" y="500" width="760" height="190" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="m7" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#2E7D32;fontSize=11"
+                edge="1" parent="1" source="actor-graph" target="actor-api">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="m7-txt" value="7. analyze_video(upload_id, mode='peleas') → POST /predict (multipart video)"
+                style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#2E7D32;fontStyle=1"
+                vertex="1" parent="1">
+          <mxGeometry x="665" y="535" width="520" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="m8" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#2E7D32;fontSize=11"
+                edge="1" parent="1" source="actor-api" target="actor-graph">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="m8-txt" value="8. {verdict:'suspicious', max_score:0.78, timeline:[...], segmentos}"
+                style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#2E7D32"
+                vertex="1" parent="1">
+          <mxGeometry x="665" y="580" width="520" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="m9-txt" value="9. after_analyze() [CÓDIGO] → verdict=='suspicious' → prepare_draft"
+                style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#2E7D32;fontStyle=1;fillColor=#E8F5E9;strokeColor=#2E7D32;rounded=1"
+                vertex="1" parent="1">
+          <mxGeometry x="470" y="625" width="720" height="24" as="geometry"/>
+        </mxCell>
+
+        <!-- ================= BLOQUE HUMAN IN THE LOOP (naranja) ================= -->
+        <mxCell id="frame-hitl" value="Human in the loop — interrupt()"
+                style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=12;fontStyle=1;opacity=30"
+                vertex="1" parent="1">
+          <mxGeometry x="90" y="710" width="1125" height="430" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="m10" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#E65100;fontSize=11;dashed=1"
+                edge="1" parent="1" source="actor-graph" target="actor-llm">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="m10-txt" value="10. compose(task='analysis_draft_summary', facts) → resumen de 2-3 oraciones"
+                style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#E65100"
+                vertex="1" parent="1">
+          <mxGeometry x="665" y="745" width="520" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="m11-txt" value="11. prepare_draft: borrar video (D12, privacidad); borrador con tramos y puntuaciones"
+                style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#E65100;fontStyle=1;fillColor=#FFF3E0;strokeColor=#E65100;rounded=1"
+                vertex="1" parent="1">
+          <mxGeometry x="470" y="780" width="720" height="24" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="m12-txt" value="12. approval → LangGraph interrupt()  ⏸  (estado persiste en checkpoints.db)"
+                style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#B71C1C;fontStyle=1;fillColor=#FFEBEE;strokeColor=#B71C1C;rounded=1"
+                vertex="1" parent="1">
+          <mxGeometry x="470" y="815" width="720" height="28" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="m13" style="endArrow=classic;html=1;rounded=0;exitX=0;exitY=0.5;entryX=1;entryY=0.5;strokeColor=#E65100;fontSize=11"
+                edge="1" parent="1" source="actor-svc" target="actor-fe">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="470" y="860" as="sourcePoint"/>
+            <mxPoint x="430" y="860" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m13-txt" value="13. kind='approval_required' + draft{tramos, puntuaciones}"
+                style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#E65100"
+                vertex="1" parent="1">
+          <mxGeometry x="270" y="840" width="330" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="m14" style="endArrow=classic;html=1;rounded=0;exitX=0;exitY=0.5;entryX=1;entryY=0.5;strokeColor=#E65100;fontSize=11"
+                edge="1" parent="1" source="actor-fe" target="actor-op">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="280" y="895" as="sourcePoint"/>
+            <mxPoint x="240" y="895" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m14-txt" value="14. Muestra DraftCard: 2 tramos, puntuación máx 0,78"
+                style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#E65100"
+                vertex="1" parent="1">
+          <mxGeometry x="110" y="880" width="320" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="m15" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#E65100;fontSize=11"
+                edge="1" parent="1" source="actor-op" target="actor-fe">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="m15-txt" value="15. Elige 'Aprobar' (o 'Corregir / Rechazar') y marca 'Notificar al supervisor'"
+                style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#E65100;fontStyle=1"
+                vertex="1" parent="1">
+          <mxGeometry x="100" y="925" width="480" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="m16" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#E65100;fontSize=11"
+                edge="1" parent="1" source="actor-fe" target="actor-svc">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="m16-txt" value="16. POST /agent/decide { decision:'approve', notify:true }"
+                style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#E65100"
+                vertex="1" parent="1">
+          <mxGeometry x="300" y="960" width="340" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="m17" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#E65100;fontSize=11"
+                edge="1" parent="1" source="actor-svc" target="actor-graph">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="m17-txt" value="17. Command(resume=decision) → reanuda grafo  ▶"
+                style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#E65100;fontStyle=1"
+                vertex="1" parent="1">
+          <mxGeometry x="470" y="995" width="400" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="m18-txt" value="18. after_approval() [CÓDIGO] → decision in {approve, correct} → register"
+                style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#E65100;fontStyle=1;fillColor=#FFF3E0;strokeColor=#E65100;rounded=1"
+                vertex="1" parent="1">
+          <mxGeometry x="470" y="1025" width="720" height="24" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="m19" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#9673A6;fontSize=11"
+                edge="1" parent="1" source="actor-graph" target="actor-db">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="m19-txt" value="19. register_incident(draft, label='confirmed') → INSERT incidents"
+                style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#6A1B9A"
+                vertex="1" parent="1">
+          <mxGeometry x="840" y="1060" width="420" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="m20" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#9673A6;fontSize=11"
+                edge="1" parent="1" source="actor-db" target="actor-graph">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="m20-txt" value="20. incident_id = 1"
+                style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#6A1B9A"
+                vertex="1" parent="1">
+          <mxGeometry x="840" y="1095" width="220" height="20" as="geometry"/>
+        </mxCell>
+
+        <!-- ================= BLOQUE NOTIFICACIÓN (morado) ================= -->
+        <mxCell id="frame-notify" value="notify_supervisor — correo real (SMTP) si .env está configurado; simulado si no"
+                style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=12;fontStyle=1;opacity=30"
+                vertex="1" parent="1">
+          <mxGeometry x="640" y="1155" width="775" height="140" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="m21" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#6A1B9A;fontSize=11"
+                edge="1" parent="1" source="actor-graph" target="actor-db">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="m21-txt" value="21. notify_supervisor(incident_id=1) → INSERT notifications (canal='smtp' o 'simulado')"
+                style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#6A1B9A;fontStyle=1"
+                vertex="1" parent="1">
+          <mxGeometry x="840" y="1190" width="420" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="m22" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#2E7D32;fontSize=11"
+                edge="1" parent="1" source="actor-graph" target="actor-sup">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="m22-txt" value="22. SMTP (Gmail :587 STARTTLS) → correo al SMTP_TO&#10;      [si falta SMTP_* → omite envío real, queda simulado]"
+                style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#2E7D32;fontStyle=1"
+                vertex="1" parent="1">
+          <mxGeometry x="1050" y="1225" width="520" height="34" as="geometry"/>
+        </mxCell>
+
+        <!-- ================= COMPOSE Y RESPUESTA ================= -->
+        <mxCell id="m23" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#666666;fontSize=11;dashed=1"
+                edge="1" parent="1" source="actor-graph" target="actor-llm">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="m23-txt" value="23. compose(task='after_decision') → 'Listo. Registré #1 y avisé al encargado.'"
+                style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#666666"
+                vertex="1" parent="1">
+          <mxGeometry x="665" y="1320" width="520" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="m24" style="endArrow=classic;html=1;rounded=0;exitX=0;exitY=0.5;entryX=1;entryY=0.5;strokeColor=#1F3864;fontSize=11"
+                edge="1" parent="1" source="actor-graph" target="actor-svc">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="m24-txt" value="24. reply { kind:'answer', message, incident_id:1 }"
+                style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#1F3864"
+                vertex="1" parent="1">
+          <mxGeometry x="470" y="1365" width="340" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="m25" style="endArrow=classic;html=1;rounded=0;exitX=0;exitY=0.5;entryX=1;entryY=0.5;strokeColor=#1F3864;fontSize=11"
+                edge="1" parent="1" source="actor-svc" target="actor-fe">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="m25-txt" value="25. JSON AgentReply + log run_end"
+                style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#1F3864"
+                vertex="1" parent="1">
+          <mxGeometry x="300" y="1400" width="300" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="m26" style="endArrow=classic;html=1;rounded=0;exitX=0;exitY=0.5;entryX=1;entryY=0.5;strokeColor=#1F3864;fontSize=11"
+                edge="1" parent="1" source="actor-fe" target="actor-op">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="m26-txt" value="26. Muestra 'Registré #1 y avisé al encargado' (burbuja del agente)"
+                style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#1F3864;fontStyle=1"
+                vertex="1" parent="1">
+          <mxGeometry x="100" y="1435" width="400" height="20" as="geometry"/>
+        </mxCell>
+
+        <!-- ================= PIE: variantes ================= -->
+        <mxCell id="variants-title" value="Variantes del flujo (otros nodos del agente)"
+                style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=15;fontStyle=1;fontColor=#1F3864"
+                vertex="1" parent="1">
+          <mxGeometry x="100" y="1510" width="1400" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="v1" value="A · verdict = 'normal'&#10;analyze → compose (sin interrupt, sin bitácora)"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=12;align=left;spacingLeft=10"
+                vertex="1" parent="1">
+          <mxGeometry x="100" y="1550" width="330" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v2" value="B · decision = 'reject'&#10;approval → compose (no se registra ni notifica)"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=12;align=left;spacingLeft=10"
+                vertex="1" parent="1">
+          <mxGeometry x="450" y="1550" width="330" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v3" value="C · intent = 'history'&#10;router → query_incidents (SQLite) → compose"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=12;align=left;spacingLeft=10"
+                vertex="1" parent="1">
+          <mxGeometry x="800" y="1550" width="330" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v4" value="D · intent = 'model_info'&#10;router → get_model_info → GET /modes + /metrics → compose"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=12;align=left;spacingLeft=10"
+                vertex="1" parent="1">
+          <mxGeometry x="1150" y="1550" width="330" height="70" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="v5" value="E · falta video o modo&#10;router → ask_info ('Adjuntá el video y decime qué revisar')"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=12;align=left;spacingLeft=10"
+                vertex="1" parent="1">
+          <mxGeometry x="100" y="1640" width="330" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v6" value="F · pedido indebido&#10;router → out_of_scope (se niega y explica qué sí puede hacer)"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=12;align=left;spacingLeft=10"
+                vertex="1" parent="1">
+          <mxGeometry x="450" y="1640" width="330" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v7" value="G · fallo de la API (P6)&#10;analyze_video → httpx.ConnectError → api_down → compose (error)"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;fontSize=12;align=left;spacingLeft=10"
+                vertex="1" parent="1">
+          <mxGeometry x="800" y="1640" width="330" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="v8" value="H · Gemini falla / cuota agotada&#10;LLM compose/classify → LLMUnavailable → plantilla fija (fallback)"
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;align=left;spacingLeft=10"
+                vertex="1" parent="1">
+          <mxGeometry x="1150" y="1640" width="330" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- Notas límites -->
+        <mxCell id="notes" value="Límites por turno (D10):  ≤ 4 llamadas a herramientas  ·  ≤ 2 llamadas al LLM  ·  timeout LLM 30 s  ·  timeout API read 180 s  ·  video ≤ 100 MB  ·  texto ≤ 1000 caracteres&#10;Cada turno genera un archivo JSONL en logs/agente/AAAA-MM-DD/&lt;run_id&gt;.jsonl con eventos: run_start, input, router, route, tool_call, tool_result, approval_pending, human_decision, reply, run_end."
+                style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=12;align=left;spacingLeft=10;spacingTop=6;spacingBottom=6"
+                vertex="1" parent="1">
+          <mxGeometry x="100" y="1740" width="1380" height="70" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

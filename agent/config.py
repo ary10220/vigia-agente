@@ -25,6 +25,15 @@ class Settings:
     api_connect_timeout: float = 3.0
     api_read_timeout: float = 180.0
     llm_timeout: float = 30.0
+    # SMTP para notify_supervisor (opcional). Si falta SMTP_USER / SMTP_PASSWORD
+    # / SMTP_TO, notify_supervisor queda simulado (D09).
+    smtp_host: str = "smtp.gmail.com"
+    smtp_port: int = 587
+    smtp_user: str = ""
+    smtp_password: str = ""
+    smtp_from: str = ""
+    smtp_to: str = ""
+    smtp_timeout: float = 15.0
 
 
 def load_settings(**overrides: object) -> Settings:
@@ -54,6 +63,14 @@ def load_settings(**overrides: object) -> Settings:
             env.get("API_READ_TIMEOUT", str(Settings.api_read_timeout))
         ),
         "llm_timeout": float(env.get("LLM_TIMEOUT", str(Settings.llm_timeout))),
+        "smtp_host": env.get("SMTP_HOST", Settings.smtp_host),
+        "smtp_port": int(env.get("SMTP_PORT", str(Settings.smtp_port))),
+        "smtp_user": env.get("SMTP_USER", Settings.smtp_user),
+        # El App Password de Gmail viene con espacios; los quitamos.
+        "smtp_password": (env.get("SMTP_PASSWORD", Settings.smtp_password) or "").replace(" ", ""),
+        "smtp_from": env.get("SMTP_FROM", Settings.smtp_from),
+        "smtp_to": env.get("SMTP_TO", Settings.smtp_to),
+        "smtp_timeout": float(env.get("SMTP_TIMEOUT", str(Settings.smtp_timeout))),
     }
 
     # Las sobreescrituras del llamante pisan todo
