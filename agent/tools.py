@@ -308,27 +308,72 @@ def register_incident(
 
 
 def notify_supervisor(ctx: AgentContext, *, incident_id: int) -> ToolResult:
-    """Simula notificación al supervisor (D09).
+    """Notifica al supervisor por correo o, si SMTP no está configurado, simula.
 
-    Inserta una notificación con canal 'simulado' y el texto que
-    se habría enviado.
+    Si en .env están definidos SMTP_USER, SMTP_PASSWORD y SMTP_TO, envía un
+    correo por SMTP (Gmail por defecto, STARTTLS). Si falta cualquiera, o si
+    el envío falla, cae en el comportamiento simulado de D09: solo registra
+    en la bitácora lo que se habría enviado.
 
     Args:
         ctx: contexto de ejecución.
         incident_id: id del incidente a notificar.
 
     Returns:
-        ToolResult con el notification_id.
+        ToolResult con notification_id y channel ('smtp' o 'simulado').
     """
+    s = ctx.deps.settings
     message = (
         f"[Vigía Asistente] Incidente #{incident_id} registrado "
         f"y pendiente de revisión por el supervisor."
     )
+
+    # Si falta algo de SMTP, queda simulado como antes (D09).
+    smtp_ready = bool(s.smtp_user and s.smtp_password and s.smtp_to)
+    channel = "simulado"
+
+    if smtp_ready:
+        try:
+            _send_email_smtp(s, subject=f"Vigía — incidente #{incident_id}", body=message)
+            channel = "smtp"
+            ctx.log.event("notify_sent", incident_id=incident_id,
+                          channel="smtp", to=s.smtp_to)
+        except Exception as exc:
+            # Fallback: registramos el error y seguimos en 'simulado' para no
+            # romper el flujo de aprobación por un fallo de correo.
+            ctx.log.event("notify_smtp_failed", incident_id=incident_id,
+                          technical_detail=str(exc)[:200])
+
     notification_id = ctx.deps.incidents.add_notification(
         incident_id=incident_id,
         message=message,
+        channel=channel,
     )
-    return ToolResult(ok=True, data={"notification_id": notification_id})
+    return ToolResult(ok=True, data={
+        "notification_id": notification_id,
+        "channel": channel,
+    })
+
+
+def _send_email_smtp(settings: Any, *, subject: str, body: str) -> None:
+    """Envía un correo por SMTP (Gmail por defecto, STARTTLS en 587).
+
+    Usa smtplib de la stdlib, sin dependencias extra. Los credenciales y el
+    destinatario vienen del .env (SMTP_USER, SMTP_PASSWORD, SMTP_TO).
+    """
+    import smtplib
+    from email.message import EmailMessage
+
+    msg = EmailMessage()
+    msg["Subject"] = subject
+    msg["From"] = settings.smtp_from or settings.smtp_user
+    msg["To"] = settings.smtp_to
+    msg.set_content(body)
+
+    with smtplib.SMTP(settings.smtp_host, settings.smtp_port, timeout=settings.smtp_timeout) as smtp:
+        smtp.starttls()
+        smtp.login(settings.smtp_user, settings.smtp_password)
+        smtp.send_message(msg)
 
 
 # --- Despachador con lista blanca, límite y log ----------------------------
